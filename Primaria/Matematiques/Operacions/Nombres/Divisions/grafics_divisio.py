@@ -7,6 +7,7 @@ l'explicació textual sincronitzada i la prova de la divisió pas a pas
 i suma del residu).
 """
 import pygame
+from versio_divisio import VERSIO, AUTORA
 
 
 class VistaDivisio:
@@ -19,7 +20,7 @@ class VistaDivisio:
 
         self.pantalla_completa = True
         self.pantalla = pygame.display.set_mode((self.amplada, self.alcada), pygame.FULLSCREEN)
-        pygame.display.set_caption("Divisions Pas a Pas - Educació Primària")
+        pygame.display.set_caption(f"Divisions Pas a Pas - Educació Primària ({VERSIO})")
 
         self.rellotge = pygame.time.Clock()
 
@@ -54,6 +55,7 @@ class VistaDivisio:
         m_text = int(20 * escala)
         m_petita = int(16 * escala)
         m_xifra = int(34 * escala)
+        m_credits = max(13, int(15 * escala))
 
         try:
             self.font_titol = pygame.font.SysFont("Arial", m_titol, bold=True)
@@ -62,6 +64,7 @@ class VistaDivisio:
             self.font_text_negreta = pygame.font.SysFont("Arial", m_text, bold=True)
             self.font_petita = pygame.font.SysFont("Arial", m_petita, bold=True)
             self.font_xifra = pygame.font.SysFont("Arial", m_xifra, bold=True)
+            self.font_credits = pygame.font.SysFont("Arial", m_credits)
         except Exception:
             self.font_titol = pygame.font.Font(None, m_titol + 6)
             self.font_mitjana = pygame.font.Font(None, m_mitjana + 4)
@@ -69,6 +72,7 @@ class VistaDivisio:
             self.font_text_negreta = pygame.font.Font(None, m_text + 4)
             self.font_petita = pygame.font.Font(None, m_petita + 4)
             self.font_xifra = pygame.font.Font(None, m_xifra + 6)
+            self.font_credits = pygame.font.Font(None, m_credits + 4)
 
     def alternar_pantalla_completa(self):
         self.pantalla_completa = not self.pantalla_completa
@@ -121,7 +125,7 @@ class VistaDivisio:
 
     def _dibuixar_peu_navegacio(self, te_enrere=True, text_enrere="← Menú principal", botons_extra=None):
         rects = {}
-        y_peu = self.alcada - 74
+        y_peu = self.alcada - 88
 
         if te_enrere:
             r_enrere = pygame.Rect(40, y_peu, 220, 50)
@@ -430,7 +434,6 @@ class VistaDivisio:
 
         y_actual = y_prod + n_files_d * (alt_fila - 6) + 4
 
-        # Si hi ha més d'una fila de multiplicació, mostrem la suma columna a columna dels productes parcials
         if n_files_d > 1 and prova["digits_suma_parcials"]:
             pygame.draw.line(self.pantalla, self.TEXT, (x_esq_r, y_actual), (x_drt_r, y_actual), 2)
             s_mes = self.font_text_negreta.render("+", True, self.TEXT)
@@ -445,7 +448,6 @@ class VistaDivisio:
 
             y_actual += alt_fila - 2
 
-        # Si ja tenim el producte Quocient * Divisor, mostrem la fila del residu i la seva suma pas a pas
         if prova["producte_quocient_divisor"] is not None:
             s_res_fila = self.font_text_negreta.render(f"+ residu ({res_val})", True, self.TARONJA)
             self.pantalla.blit(s_res_fila, (x_esq_r, y_actual))
@@ -485,7 +487,7 @@ class VistaDivisio:
         }[n_xifres]
         self._pintar_capcalera(titol_part)
 
-        caixa = pygame.Rect(40, 86, self.amplada - 80, self.alcada - 176)
+        caixa = pygame.Rect(40, 86, self.amplada - 80, self.alcada - 190)
         pygame.draw.rect(self.pantalla, self.CAIXA, caixa, border_radius=16)
         pygame.draw.rect(self.pantalla, self.VORA, caixa, 2, border_radius=16)
 
@@ -564,5 +566,7 @@ class VistaDivisio:
         )
 
     def actualitzar(self):
+        txt_credits = self.font_credits.render(f"{VERSIO} · {AUTORA}", True, self.TEXT_SUAU)
+        self.pantalla.blit(txt_credits, txt_credits.get_rect(right=self.amplada - 25, bottom=self.alcada - 10))
         pygame.display.flip()
         self.rellotge.tick(60)
