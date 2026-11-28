@@ -7,6 +7,7 @@ Executar: python grafics_concepteUDC2.py
 import sys
 import pygame
 from concepteUDC2 import ConcepteUDC2Model
+from versio_concepteUDC2 import VERSIO, AUTORA
 
 # ==========================================
 # CONFIGURACIÓ ARQUITECTÒNICA I UX INFANTIL
@@ -47,7 +48,7 @@ def iniciar_pantalla_completa() -> tuple[pygame.Surface, pygame.Rect]:
     w_real, h_real = info_pantalla.current_w, info_pantalla.current_h
 
     ventana = pygame.display.set_mode((w_real, h_real), pygame.FULLSCREEN)
-    pygame.display.set_caption("¡Aprenem les Centenes, Desenes i Unitats! 🧮")
+    pygame.display.set_caption(f"¡Aprenem les Centenes, Desenes i Unitats! 🧮 ({VERSIO})")
 
     escala = min(w_real / ANCHO_LOGICO, h_real / ALTO_LOGICO)
     nou_w = int(ANCHO_LOGICO * escala)
@@ -72,6 +73,7 @@ fuente_explicacion_bold = pygame.font.SysFont("Helvetica", 22, bold=True)
 fuente_peque = pygame.font.SysFont("Helvetica", 18, bold=True)
 fuente_boton = pygame.font.SysFont("Helvetica", 32, bold=True)
 fuente_salir = pygame.font.SysFont("Helvetica", 18, bold=True)
+fuente_credits = pygame.font.SysFont("Helvetica", 14, bold=False)
 
 reloj = pygame.time.Clock()
 
@@ -306,6 +308,11 @@ class AplicacionEducativaGrafica2:
         ventana.fill(COLOR_FONDO)
         superficie_escalada = pygame.transform.smoothscale(pantalla, (area_render.width, area_render.height))
         ventana.blit(superficie_escalada, area_render.topleft)
+
+        w_real, h_real = ventana.get_size()
+        txt_credits = fuente_credits.render(f"{VERSIO} · {AUTORA}", True, COLOR_TEXTO)
+        ventana.blit(txt_credits, txt_credits.get_rect(right=w_real - 25, bottom=h_real - 10))
+
         pygame.display.flip()
 
 
