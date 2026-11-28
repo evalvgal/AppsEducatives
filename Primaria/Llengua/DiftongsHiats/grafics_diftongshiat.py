@@ -1,5 +1,7 @@
 import pygame
 import sys
+from versio_diftongshiat import VERSIO, AUTORA
+
 
 class VistaDiftongsHiat:
     def __init__(self):
@@ -12,7 +14,7 @@ class VistaDiftongsHiat:
 
         # Finestra a pantalla completa nativa
         self.pantalla = pygame.display.set_mode((self.amplada, self.alcada), pygame.FULLSCREEN)
-        pygame.display.set_caption("Aprèn Diftongs i Hiats - Pissarra Digital")
+        pygame.display.set_caption(f"Aprèn Diftongs i Hiats - Pissarra Digital ({VERSIO})")
         
         self.rellotge = pygame.time.Clock()
         
@@ -25,6 +27,7 @@ class VistaDiftongsHiat:
         self.TARONJA_Botó = (243, 156, 18)
         self.LILA_Botó = (155, 89, 182)
         self.TEXT_Color = (44, 62, 80)
+        self.CREDITS_Color = (120, 135, 150)
         self.GRIS_Caixa = (255, 255, 255)
         self.GRIS_Vora = (189, 195, 199)
 
@@ -34,11 +37,13 @@ class VistaDiftongsHiat:
             self.font_mitjana = pygame.font.SysFont("Arial", 32, bold=True)
             self.font_petita = pygame.font.SysFont("Arial", 24)
             self.font_gran = pygame.font.SysFont("Arial", 60, bold=True)
+            self.font_credits = pygame.font.SysFont("Arial", 16)
         except:
             self.font_titol = pygame.font.Font(None, 60)
-            self.font_mitjana = pygame.font.SysFont(None, 40)
-            self.font_petita = pygame.font.SysFont(None, 28)
+            self.font_mitjana = pygame.font.Font(None, 40)
+            self.font_petita = pygame.font.Font(None, 28)
             self.font_gran = pygame.font.Font(None, 70)
+            self.font_credits = pygame.font.Font(None, 22)
 
     def pintar_fons(self, titol_pantalla=""):
         self.pantalla.fill(self.BLAU_Fons)
@@ -290,5 +295,7 @@ class VistaDiftongsHiat:
             self.pantalla.blit(txt_surf, (x, y))
 
     def actualitzar_pantalla(self):
+        txt_credits = self.font_credits.render(f"{VERSIO} · {AUTORA}", True, self.CREDITS_Color)
+        self.pantalla.blit(txt_credits, txt_credits.get_rect(right=self.amplada - 25, bottom=self.alcada - 10))
         pygame.display.flip()
         self.rellotge.tick(60)
