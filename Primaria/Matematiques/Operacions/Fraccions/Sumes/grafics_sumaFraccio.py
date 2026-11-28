@@ -6,6 +6,7 @@ la descomposició en ratlla vertical per trobar l'M.C.D. i les divisions pas a
 pas pel M.C.D.
 """
 import pygame
+from versio_sumaFraccio import VERSIO, AUTORA
 
 
 class VistaSumaFraccio:
@@ -18,7 +19,7 @@ class VistaSumaFraccio:
 
         self.pantalla_completa = True
         self.pantalla = pygame.display.set_mode((self.amplada, self.alcada), pygame.FULLSCREEN)
-        pygame.display.set_caption("Suma de Fraccions i Reducció amb M.C.D. - Educació Primària")
+        pygame.display.set_caption(f"Suma de Fraccions i Reducció amb M.C.D. - Educació Primària ({VERSIO})")
 
         self.rellotge = pygame.time.Clock()
 
@@ -53,6 +54,7 @@ class VistaSumaFraccio:
         m_text = int(18 * escala)
         m_petita = int(15 * escala)
         m_fraccio = int(22 * escala)
+        m_credits = max(13, int(15 * escala))
 
         try:
             self.font_titol = pygame.font.SysFont("Arial", m_titol, bold=True)
@@ -61,6 +63,7 @@ class VistaSumaFraccio:
             self.font_text_negreta = pygame.font.SysFont("Arial", m_text, bold=True)
             self.font_petita = pygame.font.SysFont("Arial", m_petita, bold=True)
             self.font_fraccio = pygame.font.SysFont("Arial", m_fraccio, bold=True)
+            self.font_credits = pygame.font.SysFont("Arial", m_credits)
         except Exception:
             self.font_titol = pygame.font.Font(None, m_titol + 6)
             self.font_mitjana = pygame.font.Font(None, m_mitjana + 4)
@@ -68,6 +71,7 @@ class VistaSumaFraccio:
             self.font_text_negreta = pygame.font.Font(None, m_text + 4)
             self.font_petita = pygame.font.Font(None, m_petita + 4)
             self.font_fraccio = pygame.font.Font(None, m_fraccio + 4)
+            self.font_credits = pygame.font.Font(None, m_credits + 4)
 
     def alternar_pantalla_completa(self):
         self.pantalla_completa = not self.pantalla_completa
@@ -120,7 +124,7 @@ class VistaSumaFraccio:
 
     def _dibuixar_peu_navegacio(self, te_enrere=True, text_enrere="← Menú principal", botons_extra=None):
         rects = {}
-        y_peu = self.alcada - 74
+        y_peu = self.alcada - 88
 
         if te_enrere:
             r_enrere = pygame.Rect(40, y_peu, 220, 50)
@@ -507,7 +511,7 @@ class VistaSumaFraccio:
         )
         self._pintar_capcalera(titol)
 
-        caixa = pygame.Rect(40, 86, self.amplada - 80, self.alcada - 176)
+        caixa = pygame.Rect(40, 86, self.amplada - 80, self.alcada - 190)
         pygame.draw.rect(self.pantalla, self.CAIXA, caixa, border_radius=16)
         pygame.draw.rect(self.pantalla, self.VORA, caixa, 2, border_radius=16)
 
@@ -566,7 +570,6 @@ class VistaSumaFraccio:
             pas = None
         else:
             pas = passos[pas_actual - 1]
-            # Si estem en els passos inicials de càlcul de l'm.c.m., reservem més alçada per a la descomposició
             mostra_reduccio = pas["num_a_reduir"] is not None
             limit_suma = (max_y_contingut - 185) if mostra_reduccio else max_y_contingut
             y_despres = self._dibuixar_esquema_suma_grafic(pas, x_esq, y_linia + 8, ample_esq, limit_suma)
@@ -652,5 +655,7 @@ class VistaSumaFraccio:
         )
 
     def actualitzar(self):
+        txt_credits = self.font_credits.render(f"{VERSIO} · {AUTORA}", True, self.TEXT_SUAU)
+        self.pantalla.blit(txt_credits, txt_credits.get_rect(right=self.amplada - 25, bottom=self.alcada - 10))
         pygame.display.flip()
         self.rellotge.tick(60)
