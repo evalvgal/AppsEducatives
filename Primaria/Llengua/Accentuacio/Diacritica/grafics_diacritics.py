@@ -6,6 +6,7 @@ Executar: python grafics_diacritics.py
 import sys
 import pygame
 from diacritics import DiacriticsModel
+from versio_diacritics import VERSIO, AUTORA
 
 pygame.init()
 
@@ -49,7 +50,7 @@ def iniciar_pantalla_completa() -> tuple[pygame.Surface, pygame.Rect]:
     w_real, h_real = info.current_w, info.current_h
 
     ventana = pygame.display.set_mode((w_real, h_real), pygame.FULLSCREEN)
-    pygame.display.set_caption("Els Accents Diacrítics en Català")
+    pygame.display.set_caption(f"Els Accents Diacrítics en Català ({VERSIO})")
 
     escala = min(w_real / WIN_W, h_real / WIN_H)
     nou_w = int(WIN_W * escala)
@@ -70,6 +71,7 @@ font_paraula = pygame.font.SysFont("Helvetica", 64, bold=True)
 font_sub     = pygame.font.SysFont("Helvetica", 24, bold=True)
 font_text    = pygame.font.SysFont("Helvetica", 22, bold=True)
 font_peque   = pygame.font.SysFont("Helvetica", 18, bold=True)
+font_credits = pygame.font.SysFont("Helvetica", 14, bold=False)
 
 reloj = pygame.time.Clock()
 
@@ -287,6 +289,11 @@ class DiacriticsAppGrafica:
         ventana.fill(BG)
         superficie_escalada = pygame.transform.smoothscale(pantalla, (area_render.width, area_render.height))
         ventana.blit(superficie_escalada, area_render.topleft)
+
+        w_real, h_real = ventana.get_size()
+        txt_credits = font_credits.render(f"{VERSIO} · {AUTORA}", True, TEXT_GRAY)
+        ventana.blit(txt_credits, txt_credits.get_rect(right=w_real - 25, bottom=h_real - 10))
+
         pygame.display.flip()
 
 
