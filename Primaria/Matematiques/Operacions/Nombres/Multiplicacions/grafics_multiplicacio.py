@@ -5,6 +5,7 @@ multiplicació amb visualització gràfica de les portades i les explicacions
 pas a pas acompanyant cada etapa.
 """
 import pygame
+from versio_multiplicacio import VERSIO, AUTORA
 
 
 class VistaMultiplicacio:
@@ -17,7 +18,7 @@ class VistaMultiplicacio:
 
         self.pantalla_completa = True
         self.pantalla = pygame.display.set_mode((self.amplada, self.alcada), pygame.FULLSCREEN)
-        pygame.display.set_caption("Multiplicacions amb Portades - Educació Primària")
+        pygame.display.set_caption(f"Multiplicacions amb Portades - Educació Primària ({VERSIO})")
 
         self.rellotge = pygame.time.Clock()
 
@@ -53,6 +54,7 @@ class VistaMultiplicacio:
         m_text = int(20 * escala)
         m_petita = int(16 * escala)
         m_xifra = int(36 * escala)
+        m_credits = max(13, int(15 * escala))
 
         try:
             self.font_titol = pygame.font.SysFont("Arial", m_titol, bold=True)
@@ -61,6 +63,7 @@ class VistaMultiplicacio:
             self.font_text_negreta = pygame.font.SysFont("Arial", m_text, bold=True)
             self.font_petita = pygame.font.SysFont("Arial", m_petita, bold=True)
             self.font_xifra = pygame.font.SysFont("Arial", m_xifra, bold=True)
+            self.font_credits = pygame.font.SysFont("Arial", m_credits)
         except Exception:
             self.font_titol = pygame.font.Font(None, m_titol + 6)
             self.font_mitjana = pygame.font.Font(None, m_mitjana + 4)
@@ -68,6 +71,7 @@ class VistaMultiplicacio:
             self.font_text_negreta = pygame.font.Font(None, m_text + 4)
             self.font_petita = pygame.font.Font(None, m_petita + 4)
             self.font_xifra = pygame.font.Font(None, m_xifra + 6)
+            self.font_credits = pygame.font.Font(None, m_credits + 4)
 
     def alternar_pantalla_completa(self):
         self.pantalla_completa = not self.pantalla_completa
@@ -120,7 +124,7 @@ class VistaMultiplicacio:
 
     def _dibuixar_peu_navegacio(self, te_enrere=True, text_enrere="← Menú principal", botons_extra=None):
         rects = {}
-        y_peu = self.alcada - 74
+        y_peu = self.alcada - 88
 
         if te_enrere:
             r_enrere = pygame.Rect(40, y_peu, 220, 50)
@@ -225,10 +229,8 @@ class VistaMultiplicacio:
             if pas["tipus"] in ("producte_xifra", "baixa_portada"):
                 idx_f = pas["idx_fila"]
                 p_sortida = pas["portades_sortida"][idx_f]
-                # Mostrem les portades generades fins ara en aquesta fila
                 for c_idx, p_val in enumerate(p_sortida):
                     if p_val > 0 and (pas["tipus"] == "baixa_portada" or c_idx <= pas["pos_x"]):
-                        # La portada de la columna c_idx afecta la columna c_idx + 1
                         col_desti = c_idx + 1
                         es_entrant_ara = (
                             pas["tipus"] == "producte_xifra"
@@ -317,7 +319,6 @@ class VistaMultiplicacio:
             y_f = y_parcials + idx_f * alt_fila
             digits_f = files_visibles[idx_f]
 
-            # Marquem posicions reservades pel desplaçament de desenes/centenes amb un punt suau
             for desp in range(idx_f):
                 cx_desp = self._x_columna(x_dreta_unitats, ample_col, desp)
                 surf_dot = self.font_text_negreta.render("·", True, self.TEXT_SUAU)
@@ -378,7 +379,7 @@ class VistaMultiplicacio:
         }[n_xifres]
         self._pintar_capcalera(titol_part)
 
-        caixa = pygame.Rect(40, 86, self.amplada - 80, self.alcada - 176)
+        caixa = pygame.Rect(40, 86, self.amplada - 80, self.alcada - 190)
         pygame.draw.rect(self.pantalla, self.CAIXA, caixa, border_radius=16)
         pygame.draw.rect(self.pantalla, self.VORA, caixa, 2, border_radius=16)
 
@@ -399,11 +400,9 @@ class VistaMultiplicacio:
         y_linia = caixa.y + 68
         pygame.draw.line(self.pantalla, self.VORA, (caixa.x + 24, y_linia), (caixa.right - 24, y_linia), 2)
 
-        # Columna esquerra: operació vertical i portades
         col_esq_x = caixa.x + int(caixa.width * 0.24)
         self._dibuixar_operacio_vertical(exercici, pas_actual, col_esq_x, y_linia + 16)
 
-        # Columna dreta: explicació gràfica i pas a pas
         col_dreta_x = caixa.x + int(caixa.width * 0.47)
         ample_dreta = caixa.right - col_dreta_x - 32
         y_exp = y_linia + 22
@@ -474,5 +473,7 @@ class VistaMultiplicacio:
         )
 
     def actualitzar(self):
+        txt_credits = self.font_credits.render(f"{VERSIO} · {AUTORA}", True, self.TEXT_SUAU)
+        self.pantalla.blit(txt_credits, txt_credits.get_rect(right=self.amplada - 25, bottom=self.alcada - 10))
         pygame.display.flip()
         self.rellotge.tick(60)
