@@ -1,6 +1,8 @@
 import pygame
 import random
 import math
+from versio_lectoescriptura import VERSIO, AUTORA
+
 
 class VistaLectoEscriptura:
     def __init__(self):
@@ -13,7 +15,7 @@ class VistaLectoEscriptura:
 
         # Creació de la finestra directament a pantalla completa amb la resolució nativa detectada
         self.pantalla = pygame.display.set_mode((self.amplada, self.alcada), pygame.FULLSCREEN)
-        pygame.display.set_caption("Aprèn a escriure - Pissarra Digital")
+        pygame.display.set_caption(f"Aprèn a escriure - Pissarra Digital ({VERSIO})")
         
         self.rellotge = pygame.time.Clock()
         
@@ -26,16 +28,19 @@ class VistaLectoEscriptura:
         self.BLAU_Botó = (52, 152, 219)
         self.Taronja_Opcio = (243, 156, 18)
         self.TEXT_Color = (44, 62, 80)
+        self.CREDITS_Color = (120, 135, 150)
         
         # Fonts
         try:
             self.font_gran = pygame.font.SysFont("Arial", 350, bold=True)
             self.font_mitjana = pygame.font.SysFont("Arial", 40, bold=True)
             self.font_petita = pygame.font.SysFont("Arial", 28)
+            self.font_credits = pygame.font.SysFont("Arial", 16)
         except:
             self.font_gran = pygame.font.Font(None, 400)
             self.font_mitjana = pygame.font.SysFont(None, 50)
             self.font_petita = pygame.font.SysFont(None, 30)
+            self.font_credits = pygame.font.Font(None, 22)
 
         # Partícules de confeti
         self.confeti = []
@@ -571,8 +576,9 @@ class VistaLectoEscriptura:
 
         return boto_fase1_rect, boto_esborra_rect, boto_canviar_rect, boto_mode_rect        
 
-
     def actualitzar_pantalla(self):
+        txt_credits = self.font_credits.render(f"{VERSIO} · {AUTORA}", True, self.CREDITS_Color)
+        self.pantalla.blit(txt_credits, txt_credits.get_rect(right=self.amplada - 25, bottom=self.alcada - 10))
         pygame.display.flip()
         self.rellotge.tick(60)
 
