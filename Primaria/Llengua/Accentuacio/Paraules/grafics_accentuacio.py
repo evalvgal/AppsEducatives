@@ -7,6 +7,7 @@ Executar: python grafics_accentuacio.py
 import sys
 import pygame
 from accentuacio import AccentuacioModel, NORMES_ACCENTUACIO
+from versio_paraules import VERSIO, AUTORA
 
 # ==========================================
 # CONFIGURACIÓ ARQUITECTÒNICA I UX INFANTIL
@@ -43,7 +44,7 @@ def iniciar_pantalla_completa() -> tuple[pygame.Surface, pygame.Rect]:
     w_real, h_real = info_pantalla.current_w, info_pantalla.current_h
 
     ventana = pygame.display.set_mode((w_real, h_real), pygame.FULLSCREEN)
-    pygame.display.set_caption("Aprèn a Accentuar en Català!")
+    pygame.display.set_caption(f"Aprèn a Accentuar en Català! ({VERSIO})")
 
     escala = min(w_real / WIN_W, h_real / WIN_H)
     nou_w = int(WIN_W * escala)
@@ -60,11 +61,12 @@ ventana, area_render = iniciar_pantalla_completa()
 pantalla = pygame.Surface((WIN_W, WIN_H))
 
 # Fonts tipogràfiques
-fuente_titulo = pygame.font.SysFont("Helvetica", 36, bold=True)
-fuente_grande = pygame.font.SysFont("Helvetica", 48, bold=True)
-fuente_media  = pygame.font.SysFont("Helvetica", 24, bold=True)
-fuente_peque  = pygame.font.SysFont("Helvetica", 17, bold=True)
-fuente_silaba = pygame.font.SysFont("Helvetica", 34, bold=True)
+fuente_titulo  = pygame.font.SysFont("Helvetica", 36, bold=True)
+fuente_grande  = pygame.font.SysFont("Helvetica", 48, bold=True)
+fuente_media   = pygame.font.SysFont("Helvetica", 24, bold=True)
+fuente_peque   = pygame.font.SysFont("Helvetica", 17, bold=True)
+fuente_silaba  = pygame.font.SysFont("Helvetica", 34, bold=True)
+fuente_credits = pygame.font.SysFont("Helvetica", 14, bold=False)
 
 reloj = pygame.time.Clock()
 
@@ -211,6 +213,11 @@ class AccentuacioAppGrafica:
         ventana.fill(BG)
         superficie_escalada = pygame.transform.smoothscale(pantalla, (area_render.width, area_render.height))
         ventana.blit(superficie_escalada, area_render.topleft)
+
+        w_real, h_real = ventana.get_size()
+        txt_credits = fuente_credits.render(f"{VERSIO} · {AUTORA}", True, TEXT_MID)
+        ventana.blit(txt_credits, txt_credits.get_rect(right=w_real - 25, bottom=h_real - 10))
+
         pygame.display.flip()
 
     def _renderizar_mode_normes(self, surf: pygame.Surface) -> None:
