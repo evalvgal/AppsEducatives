@@ -7,6 +7,7 @@ Executar: python grafics_DUC.py
 import sys
 import pygame
 from DUC import DUCModel, COLOR_TEXTO, COLOR_CENTENA, COLOR_DECENA, COLOR_UNIDAD
+from versio_DUC import VERSIO, AUTORA
 
 # ==========================================
 # CONFIGURACIÓ ARQUITECTÒNICA I UX INFANTIL
@@ -43,7 +44,7 @@ def iniciar_pantalla_completa() -> tuple[pygame.Surface, pygame.Rect]:
     w_real, h_real = info_pantalla.current_w, info_pantalla.current_h
 
     ventana = pygame.display.set_mode((w_real, h_real), pygame.FULLSCREEN)
-    pygame.display.set_caption("La Regla Pnemotècnica del DUC! 🦆")
+    pygame.display.set_caption(f"La Regla Pnemotècnica del DUC! 🦆 ({VERSIO})")
 
     escala = min(w_real / ANCHO_LOGICO, h_real / ALTO_LOGICO)
     nou_w = int(ANCHO_LOGICO * escala)
@@ -68,6 +69,7 @@ fuente_media = pygame.font.SysFont("Helvetica", 28, bold=True)
 fuente_peque = pygame.font.SysFont("Helvetica", 20, bold=True)
 fuente_boton = pygame.font.SysFont("Helvetica", 24, bold=True)
 fuente_salir = pygame.font.SysFont("Helvetica", 18, bold=True)
+fuente_credits = pygame.font.SysFont("Helvetica", 14, bold=False)
 
 reloj = pygame.time.Clock()
 
@@ -245,6 +247,11 @@ class AplicacionDUCGrafica:
         ventana.fill(COLOR_FONDO)
         superficie_escalada = pygame.transform.smoothscale(pantalla, (area_render.width, area_render.height))
         ventana.blit(superficie_escalada, area_render.topleft)
+
+        w_real, h_real = ventana.get_size()
+        txt_credits = fuente_credits.render(f"{VERSIO} · {AUTORA}", True, COLOR_TEXTO)
+        ventana.blit(txt_credits, txt_credits.get_rect(right=w_real - 25, bottom=h_real - 10))
+
         pygame.display.flip()
 
 
