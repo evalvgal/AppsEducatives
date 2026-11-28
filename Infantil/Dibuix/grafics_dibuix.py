@@ -7,6 +7,7 @@ import sys
 import math
 import pygame
 from dibuix import DibuixModel
+from versio_dibuix import VERSIO, AUTORA
 
 pygame.init()
 
@@ -76,14 +77,15 @@ class DibuixAppGrafica:
     def __init__(self) -> None:
         self.es_pantalla_completa = True
         self.ventana = pygame.display.set_mode((FULL_W, FULL_H), pygame.FULLSCREEN)
-        pygame.display.set_caption("El meu Dibuix Màgic")
+        pygame.display.set_caption(f"El meu Dibuix Màgic ({VERSIO})")
 
         self.model = DibuixModel()
         self.dibuixant = False
 
-        self.font_botons = pygame.font.SysFont("Helvetica", 17, bold=True)  # Font lleugerament optimitzada per encabir el text llarg
+        self.font_botons = pygame.font.SysFont("Helvetica", 17, bold=True)
         self.font_avis = pygame.font.SysFont("Helvetica", 26, bold=True)
         self.font_estat = pygame.font.SysFont("Helvetica", 24, bold=True)
+        self.font_credits = pygame.font.SysFont("Helvetica", 14, bold=False)
 
         self.colors_paleta = [
             (35, 35, 45),     # Negre
@@ -105,12 +107,10 @@ class DibuixAppGrafica:
         self.btn_refer = BotoUI(pygame.Rect(marge + 132, marge, 120, alt_btn), "Refer", COL_UNDO_REDO, COL_UNDO_HOV)
         self.btn_sortir = BotoUI(pygame.Rect(w - marge - 130, marge, 130, alt_btn), "X Sortir", COL_SORTIR, COL_SORTIR_HOV)
 
-        y_inf = h - marge - alt_btn
+        y_inf = h - 34 - alt_btn
         self.btn_goma = BotoUI(pygame.Rect(marge, y_inf, 105, alt_btn), "Goma", COL_GOMA, (211, 84, 0))
         self.btn_netejar = BotoUI(pygame.Rect(marge + 115, y_inf, 135, alt_btn), "Netejar", COL_NETEJAR, COL_NETEJAR_HOV)
         self.btn_animar = BotoUI(pygame.Rect(marge + 260, y_inf, 160, alt_btn), "Animar dibuix", COL_ANIMAR, COL_ANIMAR_HOV)
-        
-        # Botó ample dedicat per encabir "A-Z / 0-9 / Figures"
         self.btn_personatge = BotoUI(pygame.Rect(marge + 430, y_inf, 235, alt_btn), "A-Z / 0-9 / Figures", COL_PERSONATGE, COL_PERS_HOV)
 
         self.botons_colors.clear()
@@ -234,7 +234,6 @@ class DibuixAppGrafica:
         color_sabates = (231, 76, 60)
         color_guants = (241, 196, 15)
 
-        # Cames i sabates
         maluc_y = max_y - 4
         llarg_cama = min(50.0, alcada * 0.34)
         sep_maluc = min(22.0, ample * 0.24)
@@ -251,7 +250,6 @@ class DibuixAppGrafica:
         pygame.draw.ellipse(surf, color_sabates, pygame.Rect(peu_d[0] - 11 + direccio * 4, peu_d[1] - 6, 22, 13))
         pygame.draw.ellipse(surf, color_extremitats, pygame.Rect(peu_d[0] - 11 + direccio * 4, peu_d[1] - 6, 22, 13), 2)
 
-        # Braços i mans
         espatlla_y = min_y + alcada * 0.50
         llarg_brac = min(40.0, ample * 0.35 + 16.0)
 
@@ -267,7 +265,6 @@ class DibuixAppGrafica:
         pygame.draw.circle(surf, color_guants, ma_d, 8)
         pygame.draw.circle(surf, color_extremitats, ma_d, 8, 2)
 
-        # Ulls i boca
         cara_x = int(cx + direccio * 5)
         ulls_y = int(min_y + alcada * 0.36)
         sep_ulls = min(14, int(ample * 0.22))
@@ -418,6 +415,7 @@ class DibuixAppGrafica:
                 pygame.draw.circle(surf, color, p, gruix // 2)
 
     def renderitzar(self) -> None:
+        w, h = self.ventana.get_size()
         self._dibuixar_llenc_i_tracos()
 
         self.btn_desfer.draw(self.ventana, self.font_botons)
@@ -438,6 +436,9 @@ class DibuixAppGrafica:
                 pygame.draw.circle(self.ventana, TEXT_FOSC, centre, radi + 4, 4)
             else:
                 pygame.draw.circle(self.ventana, (200, 200, 210), centre, radi, 2)
+
+        txt_credits = self.font_credits.render(f"{VERSIO} · {AUTORA}", True, (130, 138, 155))
+        self.ventana.blit(txt_credits, txt_credits.get_rect(right=w - 25, bottom=h - 8))
 
         pygame.display.flip()
 
