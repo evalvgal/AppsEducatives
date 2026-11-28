@@ -6,6 +6,7 @@ pantalles de menú, les dues pàgines de teoria amb factorització en ratlla ver
 i la pantalla d'exercicis resolts pas a pas.
 """
 import pygame
+from versio_mcmMcd import VERSIO, AUTORA
 
 
 class VistaMcmMcd:
@@ -19,7 +20,7 @@ class VistaMcmMcd:
 
         self.pantalla_completa = True
         self.pantalla = pygame.display.set_mode((self.amplada, self.alcada), pygame.FULLSCREEN)
-        pygame.display.set_caption("Mínim Comú Múltiple i Màxim Comú Divisor - Primària")
+        pygame.display.set_caption(f"Mínim Comú Múltiple i Màxim Comú Divisor - Primària ({VERSIO})")
 
         self.rellotge = pygame.time.Clock()
 
@@ -54,6 +55,7 @@ class VistaMcmMcd:
         m_mitjana = int(27 * escala)
         m_text = int(20 * escala)
         m_petita = int(17 * escala)
+        m_credits = max(13, int(15 * escala))
 
         try:
             self.font_titol = pygame.font.SysFont("Arial", m_titol, bold=True)
@@ -61,12 +63,14 @@ class VistaMcmMcd:
             self.font_text = pygame.font.SysFont("Arial", m_text)
             self.font_text_negreta = pygame.font.SysFont("Arial", m_text, bold=True)
             self.font_petita = pygame.font.SysFont("Arial", m_petita, bold=True)
+            self.font_credits = pygame.font.SysFont("Arial", m_credits)
         except Exception:
             self.font_titol = pygame.font.Font(None, m_titol + 6)
             self.font_mitjana = pygame.font.Font(None, m_mitjana + 4)
             self.font_text = pygame.font.Font(None, m_text + 4)
             self.font_text_negreta = pygame.font.Font(None, m_text + 4)
             self.font_petita = pygame.font.Font(None, m_petita + 4)
+            self.font_credits = pygame.font.Font(None, m_credits + 4)
 
     def alternar_pantalla_completa(self):
         self.pantalla_completa = not self.pantalla_completa
@@ -119,7 +123,7 @@ class VistaMcmMcd:
 
     def _dibuixar_peu_navegacio(self, te_enrere=True, text_enrere="← Menú principal", botons_extra=None):
         rects = {}
-        y_peu = self.alcada - 74
+        y_peu = self.alcada - 88
 
         if te_enrere:
             r_enrere = pygame.Rect(40, y_peu, 220, 50)
@@ -277,7 +281,7 @@ class VistaMcmMcd:
     def _dibuixar_pagina_teoria_comuna(self, dades, num_pagina, es_mcm):
         self._pintar_capcalera(f"Teoria — Pàgina {num_pagina} de 2: {dades['titol']}")
 
-        caixa = pygame.Rect(40, 86, self.amplada - 80, self.alcada - 176)
+        caixa = pygame.Rect(40, 86, self.amplada - 80, self.alcada - 190)
         pygame.draw.rect(self.pantalla, self.CAIXA, caixa, border_radius=16)
         pygame.draw.rect(self.pantalla, self.VORA, caixa, 2, border_radius=16)
 
@@ -408,7 +412,7 @@ class VistaMcmMcd:
     def dibuixar_exercicis(self, exercici, etapa_actual):
         self._pintar_capcalera("Exercicis resolts: m.c.m. i M.C.D.")
 
-        caixa = pygame.Rect(40, 86, self.amplada - 80, self.alcada - 176)
+        caixa = pygame.Rect(40, 86, self.amplada - 80, self.alcada - 190)
         pygame.draw.rect(self.pantalla, self.CAIXA, caixa, border_radius=16)
         pygame.draw.rect(self.pantalla, self.VORA, caixa, 2, border_radius=16)
 
@@ -549,5 +553,7 @@ class VistaMcmMcd:
         )
 
     def actualitzar(self):
+        txt_credits = self.font_credits.render(f"{VERSIO} · {AUTORA}", True, self.TEXT_SUAU)
+        self.pantalla.blit(txt_credits, txt_credits.get_rect(right=self.amplada - 25, bottom=self.alcada - 10))
         pygame.display.flip()
         self.rellotge.tick(60)
