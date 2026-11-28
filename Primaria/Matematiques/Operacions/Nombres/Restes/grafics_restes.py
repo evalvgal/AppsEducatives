@@ -10,12 +10,13 @@ import random
 import pygame
 from dataclasses import dataclass, field
 from resta_portades import RestaModel, Phase
+from versio_resta import VERSIO, AUTORA
 
 # ─────────────────────────── Constants globals ────────────────────────────
 
 FPS          = 60
 WIN_W, WIN_H = 900, 720  # Resolució lògica de disseny
-TITLE        = "Resta amb Portades (Mètode de Compensació)"
+TITLE        = f"Resta amb Portades (Mètode de Compensació) ({VERSIO})"
 
 # Paleta de colors (suaus, no saturats)
 BG           = (245, 255, 248)
@@ -41,7 +42,7 @@ GREEN_OK     = ( 60, 200, 100)
 RED_ERR      = (230,  70,  70)
 
 # Geometria de la quadrícula lògica
-GRID_TOP     = 210
+GRID_TOP     = 205
 GRID_H       = 320
 COL_W        = 180
 COL_GAP      = 12
@@ -208,11 +209,12 @@ class RestaPortadesApp:
                     pass
             return pygame.font.Font(None, size)
 
-        self.font_title  = try_font(["comicsansms", "chalkboard", "arial"], 38)
-        self.font_big    = try_font(["comicsansms", "chalkboard", "arial"], 54)
-        self.font_medium = try_font(["comicsansms", "chalkboard", "arial"], 36)
-        self.font_small  = try_font(["comicsansms", "chalkboard", "arial"], 26)
-        self.font_label  = try_font(["comicsansms", "chalkboard", "arial"], 20)
+        self.font_title   = try_font(["comicsansms", "chalkboard", "arial"], 38)
+        self.font_big     = try_font(["comicsansms", "chalkboard", "arial"], 54)
+        self.font_medium  = try_font(["comicsansms", "chalkboard", "arial"], 36)
+        self.font_small   = try_font(["comicsansms", "chalkboard", "arial"], 26)
+        self.font_label   = try_font(["comicsansms", "chalkboard", "arial"], 20)
+        self.font_credits = try_font(["comicsansms", "chalkboard", "arial"], 16)
 
     def _build_ui(self) -> None:
         # Botó Sortir a la part superior dreta
@@ -223,11 +225,11 @@ class RestaPortadesApp:
             hover_col = BTN_EXIT_HOV,
         )
 
-        bw, bh = 220, 52
+        bw, bh = 220, 50
         margin = 24
         total_btns_w = 2 * bw + margin
         bx = (WIN_W - total_btns_w) // 2
-        by = WIN_H - 75
+        by = WIN_H - 86
 
         self.btn_step = Button(
             rect      = pygame.Rect(bx, by, bw, bh),
@@ -398,7 +400,7 @@ class RestaPortadesApp:
             surf.blit(digit_surf, digit_surf.get_rect(center=(int(px), int(py))))
 
     def _draw_message(self, surf: pygame.Surface) -> None:
-        msg_rect = pygame.Rect(40, WIN_H - 150, WIN_W - 80, 52)
+        msg_rect = pygame.Rect(40, WIN_H - 160, WIN_W - 80, 52)
         pygame.draw.rect(surf, (255, 255, 255), msg_rect, border_radius=12)
         pygame.draw.rect(surf, TEXT_MID, msg_rect, 2, border_radius=12)
 
@@ -519,6 +521,9 @@ class RestaPortadesApp:
             self.btn_exit.draw(surf, self.font_label)
             self.btn_step.draw(surf, self.font_small)
             self.btn_new.draw(surf, self.font_small)
+
+            txt_credits = self.font_credits.render(f"{VERSIO} · {AUTORA}", True, TEXT_MID)
+            surf.blit(txt_credits, txt_credits.get_rect(right=WIN_W - 20, bottom=WIN_H - 8))
 
             if self._confetti:
                 self._draw_confetti(surf)
