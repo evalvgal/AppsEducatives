@@ -1,6 +1,6 @@
 # 🧮 Apps Educatives de Matemàtiques i Llengua
 
-Col·lecció d'aplicacions educatives interactives desenvolupades amb **Python** i **Pygame** orientades a nens i alumnes d'infantil, primària i secundària per aprendre el concepte de les centenes, desenes i unitats, la resolució visual de sumes, restes i multiplicacions amb portades, la pràctica de divisions pas a pas amb prova, la suma, la resta, la multiplicació i la divisió de fraccions (amb reducció al màxim per M.C.D.), la descomposició factorial en nombres primers, el càlcul del mínim comú múltiple (m.c.m.) i màxim comú divisor (M.C.D.), la resolució d'equacions de 1r i 2n grau, els sistemes d'equacions lineals amb 2 incògnites, les regles d'accentuació en català, els accents diacrítics, els diftongs i hiats, la lectoescriptura i el dibuix animat interactiu.
+Col·lecció d'aplicacions educatives interactives desenvolupades amb **Python** i **Pygame** orientades a nens i alumnes d'infantil, primària i secundària per aprendre el concepte de les centenes, desenes i unitats, la resolució visual de sumes, restes i multiplicacions amb portades, la pràctica de divisions pas a pas amb prova, la suma, la resta, la multiplicació i la divisió de fraccions (amb reducció al màxim per M.C.D.), la descomposició factorial en nombres primers, el càlcul del mínim comú múltiple (m.c.m.) i màxim comú divisor (M.C.D.), la resolució d'equacions de 1r i 2n grau, els sistemes d'equacions lineals amb 2 incògnites, les operacions amb polinomis (sumes, restes, multiplicacions i divisions amb caixa i prova pas a pas o regla de Ruffini), les regles d'accentuació en català, els accents diacrítics, els diftongs i hiats, la lectoescriptura i el dibuix animat interactiu.
 
 ## 📂 Estructura del Projecte
 
@@ -15,6 +15,11 @@ AppsEducatives/
 │       │   ├── equacions.py
 │       │   ├── grafics_equacions.py
 │       │   └── versio_equacions.py
+│       ├── Polinomis/
+│       │   ├── diccionariPolinomis.py
+│       │   ├── grafics_polinomis.py
+│       │   ├── polinomis.py
+│       │   └── versio_polinomis.py
 │       └── Sistemes/
 │           ├── diccionariSistemes.py
 │           ├── grafics_sistemes.py
@@ -160,6 +165,8 @@ AppsEducatives/
 
 * **ESO/Matematiques/Equacions/**: Aplicació interactiva sota el patró MVC per aprendre i practicar pas a pas la resolució d'equacions de 1r grau (nivells bàsic i avançat) i d'equacions de 2n grau (amb recordatori visual de la fórmula general, fraccions verticals i subíndexs $x_1$ i $x_2$), amb generació aleatòria d'exercicis. Està composta per `equacions.py`, `grafics_equacions.py`, `diccionariEquacions.py` i `versio_equacions.py`.
 
+* **ESO/Matematiques/Polinomis/**: Aplicació interactiva sota el patró MVC dividida en 4 parts (**Sumes**, **Restes**, **Multiplicacions** i **Divisions**) amb col·locació vertical alineada per grau i notació en superíndex ($x^2, x^3, x^4$). A les divisions inclou tant el mètode tradicional amb caixa (amb prova pas a pas: multiplicació del divisor pel quocient i suma del residu) com la regla de Ruffini. Està composta per `polinomis.py`, `grafics_polinomis.py`, `diccionariPolinomis.py` i `versio_polinomis.py`.
+
 * **ESO/Matematiques/Sistemes/**: Aplicació interactiva de pantalla única sota el patró MVC per aprendre i practicar la resolució de sistemes d'equacions lineals amb 2 incògnites ($x$ i $y$) mitjançant els tres mètodes principals: **substitució**, **igualació** i **reducció**. Mostra tots els passos intermedis i les solucions finals amb fraccions verticals reals i explicacions detallades. Està composta per `sistemes.py`, `grafics_sistemes.py`, `diccionariSistemes.py` i `versio_sistemes.py`.
 
 ## ⌨️ Dreceres de Teclat
@@ -176,6 +183,16 @@ Totes les aplicacions estan dissenyades per utilitzar-se còmodament tant amb ra
 | **`N`** | Genera un **nou exercici** aleatori. |
 
 ### 🔹 Dreceres Específiques per Aplicació
+
+* **Operacions amb Polinomis (`ESO/Matematiques/Polinomis/`)**:
+  * **`1`**: Accedeix des del menú principal a **Sumes de polinomis**.
+  * **`2`**: Accedeix des del menú principal a **Restes de polinomis**.
+  * **`3`**: Accedeix des del menú principal a **Multiplicacions de polinomis**.
+  * **`4`**: Accedeix des del menú principal a **Divisions de polinomis** (caixa i Ruffini).
+  * **`Espai`** / **`Intro`**: Avança al pas següent (quan s'acaben els passos, el botó passa a *Completat*).
+  * **`N`**: Genera un nou exercici aleatori de l'operació seleccionada.
+  * **`Backspace`** / **`Retrocés`**: Torna al menú principal des d'un exercici.
+  * **`ESC`**: Tanca l'aplicació immediatament.
 
 * **Sistemes d'Equacions amb 2 Incògnites (`ESO/Matematiques/Sistemes/`)**:
   * **`1`**: Selecciona el **Mètode de substitució**.
@@ -373,6 +390,13 @@ python3 grafics_concepteUDC2.py
 ```bash
 cd ESO/Matematiques/Equacions
 python3 equacions.py
+```
+
+### 🔹 Operacions amb Polinomis (ESO)
+
+```bash
+cd ESO/Matematiques/Polinomis
+python3 polinomis.py
 ```
 
 ### 🔹 Sistemes d'Equacions amb 2 Incògnites (ESO)
