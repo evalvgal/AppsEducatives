@@ -1,6 +1,6 @@
 # 🧮 Apps Educatives de Matemàtiques i Llengua
 
-Col·lecció d'aplicacions educatives interactives desenvolupades amb **Python** i **Pygame** orientades a nens i alumnes d'infantil, primària i secundària per aprendre el concepte de les centenes, desenes i unitats, la resolució visual de sumes, restes i multiplicacions amb portades, la pràctica de divisions pas a pas amb prova, la suma, la resta, la multiplicació i la divisió de fraccions (amb reducció al màxim per M.C.D.), la descomposició factorial en nombres primers, el càlcul del mínim comú múltiple (m.c.m.) i màxim comú divisor (M.C.D.), les regles d'accentuació en català, els accents diacrítics, els diftongs i hiats, la lectoescriptura i el dibuix animat interactiu.
+Col·lecció d'aplicacions educatives interactives desenvolupades amb **Python** i **Pygame** orientades a nens i alumnes d'infantil, primària i secundària per aprendre el concepte de les centenes, desenes i unitats, la resolució visual de sumes, restes i multiplicacions amb portades, la pràctica de divisions pas a pas amb prova, la suma, la resta, la multiplicació i la divisió de fraccions (amb reducció al màxim per M.C.D.), la descomposició factorial en nombres primers, el càlcul del mínim comú múltiple (m.c.m.) i màxim comú divisor (M.C.D.), la resolució d'equacions de 1r i 2n grau, les regles d'accentuació en català, els accents diacrítics, els diftongs i hiats, la lectoescriptura i el dibuix animat interactiu.
 
 ## 📂 Estructura del Projecte
 
@@ -8,6 +8,13 @@ El projecte està organitzat per etapes educatives sota una arquitectura Model-V
 
 ```text
 AppsEducatives/
+├── ESO/
+│   └── Matematiques/
+│       └── Equacions/
+│           ├── diccionariEquacions.py
+│           ├── equacions.py
+│           ├── grafics_equacions.py
+│           └── versio_equacions.py
 ├── Infantil/
 │   ├── Dibuix/
 │   │   ├── dibuix.py
@@ -118,7 +125,7 @@ AppsEducatives/
 
 * **Primaria/Llengua/DUC/**: Aplicació del DUC (Regla mnemotècnica i descomposició de nombres en català), composta per `DUC.py`, `grafics_DUC.py` i `versio_DUC.py`.
 
-#### Matemàtiques
+#### Matemàtiques (Primària)
 
 * **Primaria/Matematiques/ConcepteUDC/**: Visualització de blocs base 10 per entendre centenes, desenes i unitats. Inclou `concepteUDC.py`, `concepteUDC2.py`, `grafics_concepteUDC.py`, `grafics_concepteUDC2.py` i `versio_concepteUDC2.py`.
 
@@ -141,6 +148,12 @@ AppsEducatives/
 * **Primaria/Matematiques/Operacions/Nombres/Restes/**: Aplicació interactiva de la resta amb portades (mètode de compensació), composta per `resta_portades.py`, `grafics_restes.py` i `versio_resta.py`.
 
 * **Primaria/Matematiques/Operacions/Nombres/Sumes/**: Aplicació interactiva de la suma amb portades i animacions, composta per `sumes_portades.py`, `grafics_sumes.py` i `versio_sumes.py`.
+
+### 🎓 Educació Secundària (ESO)
+
+#### Matemàtiques (ESO)
+
+* **ESO/Matematiques/Equacions/**: Aplicació interactiva sota el patró MVC per aprendre i practicar pas a pas la resolució d'equacions de 1r grau (nivells bàsic i avançat) i d'equacions de 2n grau (amb recordatori visual de la fórmula general, fraccions verticals i subíndexs $x_1$ i $x_2$), amb generació aleatòria d'exercicis. Està composta per `equacions.py`, `grafics_equacions.py`, `diccionariEquacions.py` i `versio_equacions.py`.
 
 ## ⚙️ Requisits del Sistema i Instal·lació
 
@@ -299,6 +312,13 @@ python3 resta_portades.py
 ```bash
 cd Primaria/Matematiques/ConcepteUDC
 python3 grafics_concepteUDC2.py
+```
+
+### 🔹 Equacions de 1r i 2n Grau (ESO)
+
+```bash
+cd ESO/Matematiques/Equacions
+python3 equacions.py
 ```
 
 *(Nota: A Windows, utilitza `python` en comptes de `python3`).*
