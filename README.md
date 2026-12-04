@@ -1,6 +1,6 @@
 # 🧮 Apps Educatives de Matemàtiques i Llengua
 
-Col·lecció d'aplicacions educatives interactives desenvolupades amb **Python** i **Pygame** orientades a nens i alumnes d'infantil, primària i secundària per aprendre el concepte de les centenes, desenes i unitats, la resolució visual de sumes, restes i multiplicacions amb portades, la pràctica de divisions pas a pas amb prova, la suma, la resta, la multiplicació i la divisió de fraccions (amb reducció al màxim per M.C.D.), la descomposició factorial en nombres primers, el càlcul del mínim comú múltiple (m.c.m.) i màxim comú divisor (M.C.D.), la resolució d'equacions de 1r i 2n grau, les regles d'accentuació en català, els accents diacrítics, els diftongs i hiats, la lectoescriptura i el dibuix animat interactiu.
+Col·lecció d'aplicacions educatives interactives desenvolupades amb **Python** i **Pygame** orientades a nens i alumnes d'infantil, primària i secundària per aprendre el concepte de les centenes, desenes i unitats, la resolució visual de sumes, restes i multiplicacions amb portades, la pràctica de divisions pas a pas amb prova, la suma, la resta, la multiplicació i la divisió de fraccions (amb reducció al màxim per M.C.D.), la descomposició factorial en nombres primers, el càlcul del mínim comú múltiple (m.c.m.) i màxim comú divisor (M.C.D.), la resolució d'equacions de 1r i 2n grau, els sistemes d'equacions lineals amb 2 incògnites, les regles d'accentuació en català, els accents diacrítics, els diftongs i hiats, la lectoescriptura i el dibuix animat interactiu.
 
 ## 📂 Estructura del Projecte
 
@@ -10,11 +10,16 @@ El projecte està organitzat per etapes educatives sota una arquitectura Model-V
 AppsEducatives/
 ├── ESO/
 │   └── Matematiques/
-│       └── Equacions/
-│           ├── diccionariEquacions.py
-│           ├── equacions.py
-│           ├── grafics_equacions.py
-│           └── versio_equacions.py
+│       ├── Equacions/
+│       │   ├── diccionariEquacions.py
+│       │   ├── equacions.py
+│       │   ├── grafics_equacions.py
+│       │   └── versio_equacions.py
+│       └── Sistemes/
+│           ├── diccionariSistemes.py
+│           ├── grafics_sistemes.py
+│           ├── sistemes.py
+│           └── versio_sistemes.py
 ├── Infantil/
 │   ├── Dibuix/
 │   │   ├── dibuix.py
@@ -154,6 +159,55 @@ AppsEducatives/
 #### Matemàtiques (ESO)
 
 * **ESO/Matematiques/Equacions/**: Aplicació interactiva sota el patró MVC per aprendre i practicar pas a pas la resolució d'equacions de 1r grau (nivells bàsic i avançat) i d'equacions de 2n grau (amb recordatori visual de la fórmula general, fraccions verticals i subíndexs $x_1$ i $x_2$), amb generació aleatòria d'exercicis. Està composta per `equacions.py`, `grafics_equacions.py`, `diccionariEquacions.py` i `versio_equacions.py`.
+
+* **ESO/Matematiques/Sistemes/**: Aplicació interactiva de pantalla única sota el patró MVC per aprendre i practicar la resolució de sistemes d'equacions lineals amb 2 incògnites ($x$ i $y$) mitjançant els tres mètodes principals: **substitució**, **igualació** i **reducció**. Mostra tots els passos intermedis i les solucions finals amb fraccions verticals reals i explicacions detallades. Està composta per `sistemes.py`, `grafics_sistemes.py`, `diccionariSistemes.py` i `versio_sistemes.py`.
+
+## ⌨️ Dreceres de Teclat
+
+Totes les aplicacions estan dissenyades per utilitzar-se còmodament tant amb ratolí o pissarra digital tàctil com des del teclat.
+
+### 🔹 Dreceres Generals (Comunes a la col·lecció)
+
+| Tecla | Acció |
+| :--- | :--- |
+| **`ESC`** | Tanca l'aplicació immediatament (o torna al menú principal en determinades pantalles secundàries). |
+| **`F11`** | Alterna entre el mode **pantalla completa** i el mode **finestra redimensionable**. |
+| **`Espai`** o **`Intro`** (`Enter`) | Avança al **pas següent** de la resolució o valida l'acció actual. |
+| **`N`** | Genera un **nou exercici** aleatori. |
+
+### 🔹 Dreceres Específiques per Aplicació
+
+* **Sistemes d'Equacions amb 2 Incògnites (`ESO/Matematiques/Sistemes/`)**:
+  * **`1`**: Selecciona el **Mètode de substitució**.
+  * **`2`**: Selecciona el **Mètode d'igualació**.
+  * **`3`**: Selecciona el **Mètode de reducció**.
+  * **`Espai`** / **`Intro`**: Avança al pas següent (quan s'acaben els passos, el botó passa a *Completat*).
+  * **`N`**: Genera un nou sistema d'equacions aleatori (nivell bàsic o avançat).
+  * **`ESC`**: Surt de l'aplicació.
+
+* **Equacions de 1r i 2n Grau (`ESO/Matematiques/Equacions/`)**:
+  * **`1`** / **`2`**: Accedeix des del menú principal a *Equacions de 1r grau* o *Equacions de 2n grau*.
+  * **`Espai`** / **`Intro`**: Mostra el pas següent de l'equació.
+  * **`N`**: Genera una nova equació aleatòria.
+  * **`Backspace`** / **`Retrocés`**: Torna al menú principal des d'un exercici.
+  * **`ESC`**: Torna al menú principal o tanca l'aplicació.
+
+* **Operacions amb Nombres i Fraccions, Descomposició i m.c.m. / M.C.D. (`Primaria/Matematiques/`)**:
+  * **`Espai`** / **`Intro`**: Avança un pas en l'operació (portades, baixada de xifres, prova de la divisió, descomposició en ratlla vertical o reducció per M.C.D.).
+  * **`N`**: Genera una nova operació o nombre aleatori.
+  * **`Fletxes Esquerra / Dreta`** (`←` / `→`): Navega entre passos anteriors o següents (en les aplicacions amb historial navegable).
+  * **`ESC`**: Torna al menú o tanca el programa.
+
+* **Llengua Catalana — Accentuació, Diacrítics, Diftongs i Hiats, DUC (`Primaria/Llengua/`)**:
+  * **`Fletxes Esquerra / Dreta`** (`←` / `→`): Canvia de targeta, regla o pàgina (per exemple, a la paginació numèrica d'accents diacrítics).
+  * **`Espai`** / **`Intro`**: Comprova la resposta o passa a la paraula següent.
+  * **`ESC`**: Torna al menú principal o surt de l'aplicació.
+
+* **Educació Infantil — Dibuix Animat i Lectoescriptura (`Infantil/`)**:
+  * **`C`** / **`Supr`** (`Delete`): Esborra el llenç actual per tornar a dibuixar o resseguir des de zero.
+  * **`Espai`**: Activa l'animació del traç o passa a la lletra/nombre següent.
+  * **`Fletxes Esquerra / Dreta`** (`←` / `→`): Canvia entre lletres (majúscules/minúscules) i nombres (0–9) a *Lectoescriptura*.
+  * **`ESC`**: Tanca l'aplicació.
 
 ## ⚙️ Requisits del Sistema i Instal·lació
 
@@ -319,6 +373,13 @@ python3 grafics_concepteUDC2.py
 ```bash
 cd ESO/Matematiques/Equacions
 python3 equacions.py
+```
+
+### 🔹 Sistemes d'Equacions amb 2 Incògnites (ESO)
+
+```bash
+cd ESO/Matematiques/Sistemes
+python3 sistemes.py
 ```
 
 *(Nota: A Windows, utilitza `python` en comptes de `python3`).*
