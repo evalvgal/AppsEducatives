@@ -1,6 +1,6 @@
 # 🧮 Apps Educatives de Matemàtiques i Llengua
 
-Col·lecció d'aplicacions educatives interactives desenvolupades amb **Python** i **Pygame** orientades a nens i alumnes d'infantil, primària, secundària i batxillerat per aprendre el concepte de les centenes, desenes i unitats, la resolució visual de sumes, restes i multiplicacions amb portades, la pràctica de divisions pas a pas amb prova, la suma, la resta, la multiplicació i la divisió de fraccions (amb reducció al màxim per M.C.D.), la descomposició factorial en nombres primers, el càlcul del mínim comú múltiple (m.c.m.) i màxim comú divisor (M.C.D.), la resolució d'equacions de 1r i 2n grau, els sistemes d'equacions lineals amb 2 incògnites, les operacions amb polinomis (sumes, restes, multiplicacions i divisions amb caixa i prova pas a pas o regla de Ruffini), l'anàlisi sintàctica de frases en català amb arbre sintàctic descendent, el càlcul de derivades pas a pas (nivells fàcil, intermig i difícil), les regles d'accentuació en català, els accents diacrítics, els diftongs i hiats, la lectoescriptura i el dibuix animat interactiu.
+Col·lecció d'aplicacions educatives interactives desenvolupades amb **Python** i **Pygame** orientades a nens i alumnes d'infantil, primària, secundària i batxillerat per aprendre el concepte de les centenes, desenes i unitats, la resolució visual de sumes, restes i multiplicacions amb portades, la pràctica de divisions pas a pas amb prova, la suma, la resta, la multiplicació i la divisió de fraccions (amb reducció al màxim per M.C.D.), la descomposició factorial en nombres primers, el càlcul del mínim comú múltiple (m.c.m.) i màxim comú divisor (M.C.D.), la resolució d'equacions de 1r i 2n grau, els sistemes d'equacions lineals amb 2 incògnites, les operacions amb polinomis (sumes, restes, multiplicacions i divisions amb caixa i prova pas a pas o regla de Ruffini), l'anàlisi sintàctica de frases en català amb arbre sintàctic descendent, el càlcul de derivades i integrals indefinides pas a pas (nivells fàcil, intermig i difícil), les regles d'accentuació en català, els accents diacrítics, els diftongs i hiats, la lectoescriptura i el dibuix animat interactiu.
 
 ## 📂 Estructura del Projecte
 
@@ -10,11 +10,16 @@ El projecte està organitzat per etapes educatives sota una arquitectura Model-V
 AppsEducatives/
 ├── Batxillerat/
 │   └── Matematiques/
-│       └── Derivades/
-│           ├── derivades.py
-│           ├── diccionariDerivades.py
-│           ├── grafics_derivades.py
-│           └── versio_derivades.py
+│       ├── Derivades/
+│       │   ├── derivades.py
+│       │   ├── diccionariDerivades.py
+│       │   ├── grafics_derivades.py
+│       │   └── versio_derivades.py
+│       └── Integrals/
+│           ├── diccionariIntegrals.py
+│           ├── grafics_integrals.py
+│           ├── integrals.py
+│           └── versio_integrals.py
 ├── ESO/
 │   ├── Llengua/
 │   │   └── AnalisisSintactic/
@@ -192,6 +197,8 @@ AppsEducatives/
 
 * **Batxillerat/Matematiques/Derivades/**: Aplicació interactiva sota el patró MVC per aprendre i practicar pas a pas la derivació de funcions en tres nivells (**Nivell fàcil**, **Nivell intermig** i **Nivell difícil**), amb generació aleatòria d'exercicis, superíndexs elevats renderitzats gràficament i fraccions verticals reals. Està composta per `derivades.py`, `grafics_derivades.py`, `diccionariDerivades.py` i `versio_derivades.py`.
 
+* **Batxillerat/Matematiques/Integrals/**: Aplicació interactiva sota el patró MVC per aprendre i practicar pas a pas el càlcul d'integrals indefinides en tres nivells (**Nivell fàcil**, **Nivell intermig** i **Nivell difícil**), amb generació aleatòria d'exercicis, superíndexs elevats renderitzats gràficament, fraccions verticals reals i constant d'integració $+ C$. Està composta per `integrals.py`, `grafics_integrals.py`, `diccionariIntegrals.py` i `versio_integrals.py`.
+
 ## ⌨️ Dreceres de Teclat
 
 Totes les aplicacions estan dissenyades per utilitzar-se còmodament tant amb ratolí o pissarra digital tàctil com des del teclat.
@@ -213,6 +220,15 @@ Totes les aplicacions estan dissenyades per utilitzar-se còmodament tant amb ra
   * **`3`**: Accedeix des del menú principal al **Nivell difícil**.
   * **`Espai`** / **`Intro`**: Avança al pas següent de la derivació (quan s'acaben els passos, el botó passa a *Completat*).
   * **`N`**: Genera una **nova funció** aleatòria del nivell seleccionat.
+  * **`Backspace`** / **`Retrocés`**: Torna al menú principal des d'un exercici.
+  * **`ESC`**: Tanca l'aplicació immediatament.
+
+* **Integrals Pas a Pas (`Batxillerat/Matematiques/Integrals/`)**:
+  * **`1`**: Accedeix des del menú principal al **Nivell fàcil**.
+  * **`2`**: Accedeix des del menú principal al **Nivell intermig**.
+  * **`3`**: Accedeix des del menú principal al **Nivell difícil**.
+  * **`Espai`** / **`Intro`**: Avança al pas següent de la integració (quan s'acaben els passos, el botó passa a *Completat*).
+  * **`N`**: Genera una **nova integral** aleatòria del nivell seleccionat.
   * **`Backspace`** / **`Retrocés`**: Torna al menú principal des d'un exercici.
   * **`ESC`**: Tanca l'aplicació immediatament.
 
@@ -458,6 +474,13 @@ python3 sistemes.py
 ```bash
 cd Batxillerat/Matematiques/Derivades
 python3 derivades.py
+```
+
+### 🔹 Integrals Pas a Pas (Batxillerat)
+
+```bash
+cd Batxillerat/Matematiques/Integrals
+python3 integrals.py
 ```
 
 *(Nota: A Windows, utilitza `python` en comptes de `python3`).*
